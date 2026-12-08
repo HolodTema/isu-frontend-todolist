@@ -61,7 +61,7 @@
         }
 
         checkbox.addEventListener('change', (event) => {
-            handleTaskDoneCheckbox()
+            handleTaskDoneCheckbox(newTask.id, event.currentTarget.checked);
         });
         buttonEdit.addEventListener('click', (event) => {
             showTaskCard(newTask.id);
@@ -106,7 +106,7 @@
         }
         clearAndHideTaskCard();
     }
-    
+
     function addTask(title, highPriority) {
         // not to deal with global integer id generator
         // I will use UUID() as id
@@ -121,7 +121,7 @@
     }
 
     function updateTask(taskId, title, highPriority) {
-        const task = window.task.find(task => task.id === taskId);
+        const task = window.tasks.find(task => task.id === taskId);
         if (!task) {
             console.error('Error: user wants to update task, but task with such id does not exist!');
             return;
@@ -143,4 +143,16 @@
         window.tasks = window.tasks.filter(task => task.id !== taskId);
         getTaskItemElementByTaskId(taskId)?.remove();
     }
+
+    buttonAddTask.addEventListener('click', event => {
+        showTaskCard(null);
+    });
+
+    buttonCancelTaskCard.addEventListener('click', event => {
+        clearAndHideTaskCard();
+    });
+
+    buttonSaveTaskCard.addEventListener('click', event => {
+       saveTaskFromCard();
+    });
 })();
