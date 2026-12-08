@@ -11,6 +11,11 @@
     border-radius: 0 14px 14px 0;
     box-shadow: 0 6px 4px #bababa;
     padding: 24px 32px;
+    visibility: hidden;
+}
+
+.task-card__frame--visible {
+    visibility: visible;
 }
 
 .task-card__primary-caption {
