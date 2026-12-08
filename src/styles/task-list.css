@@ -4,6 +4,7 @@
     padding-left: 16px;
     padding-top: 32px;
     box-shadow: 0 4px 8px #202020;
+    overflow-y: auto;
 }
 
 .task-list__header {
@@ -39,15 +40,15 @@
     background-color: #0606060A;
 }
 
-.task-list__main-container:first-child {
-    display: none;
-}
-
 .task-list-item {
     display: flex;
     padding: 8px 16px;
     gap: 8px;
     align-items: center;
+}
+
+.task-list-item--template {
+    display: none;
 }
 
 .task-list-item__task-name {

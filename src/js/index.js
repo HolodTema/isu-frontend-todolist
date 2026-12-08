@@ -1,22 +1,84 @@
 (function () {
-    function clearAndHideTaskCard() {
-        const taskCardFrame = document.querySelector('.task-card__frame');
-        const taskCardInput = taskCardFrame.querySelector('.task-card__input');
-        const taskCardTogglerCheckbox = taskCardFrame.querySelector('.toggler__checkbox');
+    window.tasks = [];
 
+    let editingId = null;
+
+    const taskListContainer = document.querySelector('.task-list__main-container');
+    const taskListItemTemplate = document.querySelector('.task-list-item--template');
+
+    const taskCardFrame = document.querySelector('.task-card__frame');
+    const taskCardInput = taskCardFrame.querySelector('.task-card__input');
+    const taskCardTogglerCheckbox = taskCardFrame.querySelector('.toggler__checkbox');
+
+    const buttonAddTask = document.querySelector('.task-list__icon-add-task');
+    const buttonCancelTaskCard = taskCardFrame.querySelector('.task-card__button-cancel');
+    const buttonSaveTaskCard = taskCardFrame.querySelector('.task-card__button-save');
+
+    function showTaskCard(taskId) {
+        editingId = taskId;
+
+        if (taskId === null) {
+            taskCardInput.value = '';
+            taskCardTogglerCheckbox.checked = false;
+        }
+        else {
+            const task = window.tasks.find(task => task.id === taskId);
+            if (!task) {
+                console.error('Error: task card was opened for editing some task, but such task does not exist!');
+                return;
+            }
+            taskCardInput.value = task.title;
+            taskCardTogglerCheckbox.checked = task.highPriority;
+        }
+        taskCardFrame.classList.add('task-card__frame--visible');
+        taskCardInput.focus();
+    }
+
+    function clearAndHideTaskCard() {
         taskCardInput.value = '';
         taskCardTogglerCheckbox.checked = false;
         taskCardFrame.classList.remove('task-card__frame--visible');
+        editingId = null;
     }
 
-    const taskCardFrame = document.querySelector('.task-card__frame');
-    const buttonAddTask = document.querySelector('.task-list__icon-add-task');
-    buttonAddTask.addEventListener('click', (event) => {
-        taskCardFrame.classList.add('task-card__frame--visible');
-    });
+    function cloneTaskItemElement(newTask) {
+        const newTaskElement = taskListItemTemplate.cloneNode(true);
+        newTaskElement.classList.remove('task-list-item--template');
+        newTaskElement.dataset.id = newTask.id;
 
-    const buttonCancelTaskCard = document.querySelector('.task-card__button-cancel');
-    buttonCancelTaskCard.addEventListener('click', (event) => {
-        clearAndHideTaskCard();
-    })
+        const checkbox = newTaskElement.querySelector('.task-list-item__checkbox');
+        const name = newTaskElement.querySelector('.task-list-item__task-name');
+        const priority = newTaskElement.querySelector('.task-list-item__high-priority-icon');
+        const editBtn = newTaskElement.querySelector('.task-list-item__edit-icon');
+        const delBtn = newTaskElement.querySelector('.task-list-item__delete-icon');
+
+        checkbox.checked = newTask.isDone;
+        name.textContent = newTask.title;
+        if (newTask.isDone) {
+            newTaskElement.classList.add('task-list-item--done');
+        }
+        if (!newTask.highPriority) {
+            priority.style.visibility = 'hidden';
+        }
+
+        checkbox.addEventListener('change', (event) => {
+            handleTaskDoneCheckbox()
+        });
+        return newTaskElement;
+    }
+
+    function getTaskItemElementByTaskId(taskId) {
+        return taskListContainer.querySelector(`.task-list-item[data-id="${taskId}"]`);
+    }
+
+    function handleTaskDoneCheckbox(taskId, isDone) {
+        const task = window.tasks.find(task => task.id === taskId);
+        if (!task) {
+            console.error('Error: user toggled done-checkbox inside task, but task with such id does not exist!');
+            return;
+        }
+        task.isDone = isDone;
+        const taskItemElement = getTaskItemElementByTaskId(taskId);
+        taskItemElement.classList.toggle('task-list-item--done', isDone);
+    }
 })();
