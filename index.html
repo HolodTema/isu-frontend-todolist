@@ -16,7 +16,22 @@
         <title>isu-frontend-todolist</title>
     </head>
     <body>
-        <div class="task-list"></div>
+        <div class="task-list">
+            <div class="task-list__header">
+                <p class="task-list__title">Список задач</p>
+                <img class="task-list__icon-add-task" src="/public/images/ic_add_task.svg" alt="">
+                <p class="task-list__caption-add-task">Добавить</p>
+            </div>
+            <div class="task-list__main-container">
+                <div class="task-list-item task-list-item--done">
+                    <input class="task-list-item__checkbox" type="checkbox">
+                    <img class="task-list-item__high-priority-icon" src="/public/images/ic_high_priority.svg" alt="">
+                    <p class="task-list-item__task-name">Задача 1</p>
+                    <img class="task-list-item__edit-icon" src="/public/images/ic_edit_task.svg" alt="">
+                    <img class="task-list-item__delete-icon" src="/public/images/ic_delete_task.svg" alt="">
+                </div>
+            </div>
+        </div>
         <div class="task-card">
             <div class="task-card__frame">
                 <p class="task-card__primary-caption">Карточка задачи</p>

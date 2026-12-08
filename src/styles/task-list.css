@@ -1,4 +1,76 @@
 .task-list {
     width: 50%;
     height: 100%;
+    padding-left: 16px;
+    padding-top: 32px;
+    box-shadow: 0 4px 8px #202020;
 }
+
+.task-list__header {
+    display: flex;
+    padding-right: 16px;
+    gap: 8px;
+    align-items: center;
+}
+
+.task-list__title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #707070;
+    flex: 1;
+    min-width: 0;
+}
+
+.task-list__icon-add-task {
+    flex: 0 0 auto;
+}
+
+.task-list__caption-add-task {
+    flex: 0 0 auto;
+    font-size: 14px;
+    color: #707070;
+}
+
+.task-list__main-container {
+    margin-top: 16px;
+}
+
+.task-list__main-container > .task-list-item:nth-child(even) {
+    background-color: #0606060A;
+}
+
+.task-list-item {
+    display: flex;
+    padding: 8px 16px;
+    gap: 8px;
+    align-items: center;
+}
+
+.task-list-item__task-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    color: #707070;
+}
+
+.task-list-item__edit-icon {
+    opacity: 1;
+}
+
+.task-list-item__delete-icon {
+    opacity: 1;
+}
+
+.task-list-item--done .task-list-item__task-name {
+    color: rgba(112, 112, 112, 0.5);
+    text-decoration: line-through;
+}
+
+.task-list-item--done .task-list-item__edit-icon {
+    opacity: 0.5;
+}
+
+.task-list-item--done .task-list-item__delete-icon {
+    opacity: 0.5;
+}
+
