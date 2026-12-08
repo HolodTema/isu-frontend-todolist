@@ -20,8 +20,7 @@
         if (taskId === null) {
             taskCardInput.value = '';
             taskCardTogglerCheckbox.checked = false;
-        }
-        else {
+        } else {
             const task = window.tasks.find(task => task.id === taskId);
             if (!task) {
                 console.error('Error: task card was opened for editing some task, but such task does not exist!');
@@ -49,8 +48,8 @@
         const checkbox = newTaskElement.querySelector('.task-list-item__checkbox');
         const name = newTaskElement.querySelector('.task-list-item__task-name');
         const priority = newTaskElement.querySelector('.task-list-item__high-priority-icon');
-        const editBtn = newTaskElement.querySelector('.task-list-item__edit-icon');
-        const delBtn = newTaskElement.querySelector('.task-list-item__delete-icon');
+        const buttonEdit = newTaskElement.querySelector('.task-list-item__edit-icon');
+        const buttonDelete = newTaskElement.querySelector('.task-list-item__delete-icon');
 
         checkbox.checked = newTask.isDone;
         name.textContent = newTask.title;
@@ -63,6 +62,12 @@
 
         checkbox.addEventListener('change', (event) => {
             handleTaskDoneCheckbox()
+        });
+        buttonEdit.addEventListener('click', (event) => {
+            showTaskCard(newTask.id);
+        })
+        buttonDelete.addEventListener('click', (event) => {
+            deleteTask(newTask.id);
         });
         return newTaskElement;
     }
@@ -79,6 +84,63 @@
         }
         task.isDone = isDone;
         const taskItemElement = getTaskItemElementByTaskId(taskId);
+        if (!taskItemElement) {
+            console.error('Error: user toggled done-checkbox inside task, but task element with such id does not exist!');
+            return;
+        }
         taskItemElement.classList.toggle('task-list-item--done', isDone);
+    }
+
+    function saveTaskFromCard() {
+        const title = taskCardInput.value.trim();
+        if (!title) {
+            console.warn('Warning: unable to add or update task with empty title!');
+            return;
+        }
+        const highPriority = taskCardTogglerCheckbox.checked;
+        if (editingId === null) {
+            addTask(title, highPriority);
+        }
+        else {
+            updateTask(editingId, title, highPriority);
+        }
+        clearAndHideTaskCard();
+    }
+    
+    function addTask(title, highPriority) {
+        // not to deal with global integer id generator
+        // I will use UUID() as id
+        const task = {
+            id: window.crypto.randomUUID(),
+            title: title,
+            highPriority: highPriority,
+            isDone: false
+        };
+        window.tasks.push(task);
+        taskListContainer.appendChild(cloneTaskItemElement(task));
+    }
+
+    function updateTask(taskId, title, highPriority) {
+        const task = window.task.find(task => task.id === taskId);
+        if (!task) {
+            console.error('Error: user wants to update task, but task with such id does not exist!');
+            return;
+        }
+        const taskItemElement = getTaskItemElementByTaskId(taskId);
+        if (!taskItemElement) {
+            console.error('Error: user wants to update task, but HTMLElement task with such id does not exist!');
+            return;
+        }
+
+        task.title = title;
+        task.highPriority = highPriority;
+
+        taskItemElement.querySelector('.task-list-item__task-name').textContent = title;
+        taskItemElement.querySelector('.task-list-item__high-priority-icon').style.visibility = highPriority ? '' : 'hidden';
+    }
+
+    function deleteTask(taskId) {
+        window.tasks = window.tasks.filter(task => task.id !== taskId);
+        getTaskItemElementByTaskId(taskId)?.remove();
     }
 })();
