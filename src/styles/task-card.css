@@ -1,0 +1,6 @@
+.task-card {
+    width: 50%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
