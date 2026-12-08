@@ -1,0 +1,20 @@
+.button--primary {
+    background-color: #3f88e8;
+    color: white;
+    border-radius: 32px;
+    border: none;
+    padding: 8px 24px;
+    user-select: none;
+    caret-color: transparent;
+}
+
+.button--secondary {
+    background-color: #FFFFFF;
+    color: #707070;
+    border-radius: 32px;
+    border: none;
+    padding: 8px 24px;
+    user-select: none;
+    caret-color: transparent;
+    border: 1px solid #707070;
+}

@@ -2,5 +2,42 @@
     width: 50%;
     height: 100%;
     display: grid;
-    place-items: center;
+}
+
+.task-card__frame {
+    width: 450px;
+    margin: auto 0;
+    height: fit-content;
+    border-radius: 0 14px 14px 0;
+    box-shadow: 0 4px 8px #202020;
+    padding: 24px 32px;
+}
+
+.task-card__primary-caption {
+    font-size: 20px;
+    user-select: none;
+    caret-color: transparent;
+}
+
+.task-card__secondary-caption {
+    font-size: 14px;
+    color: #707070;
+    margin-top: 8px;
+    user-select: none;
+    caret-color: transparent;
+}
+
+.task-card__input {
+    margin-top: 8px;
+    width: 100%;
+}
+
+.task-card__priority-toggler {
+    margin-top: 8px;
+}
+
+.task-card__buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
 }
